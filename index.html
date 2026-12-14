@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Biologi: Pertumbuhan &amp; Reproduksi (VS Dr. DOOM)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Subtle comic/lab grid background */
+    .bg-lab-grid {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.14), transparent 42%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .timer-urgent {
+      animation: pulseUrgent 0.7s ease-in-out infinite;
+    }
+
+    @keyframes shakeHit {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .shake-hit {
+      animation: shakeHit 0.36s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-lab-grid min-h-screen text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
+  <div id="app" class="min-h-screen flex flex-col justify-between px-4 py-6 sm:px-6 lg:px-8">
+    <!-- Top Header -->
+    <header class="w-full max-w-5xl mx-auto mb-6">
+      <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-xl backdrop-blur-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shrink-0">
+            BIO
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-0.5">
+              <span>X IX STL BIO • GANJIL 2025–2026</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">35 SOAL</span>
+            </div>
+            <h1 class="text-lg sm:text-2xl font-extrabold text-white leading-tight">
+              Kuis Biologi: Pertumbuhan &amp; Reproduksi <span class="text-rose-400">(VS Dr. DOOM)</span>
+            </h1>
+          </div>
+        </div>
+
+        <div id="header-badge" class="flex items-center gap-2 self-start sm:self-auto bg-slate-800/90 border border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-300">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Mode Duel Sains Aktif</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-5xl mx-auto flex-1">
+      <!-- ==================== SCREEN 1: SETUP / LOBBY ==================== -->
+      <section id="setup-screen" class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-md">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Form -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2">
+                Persiapan Pertarungan
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                Tantang Dr. DOOM di Arena Biologi!
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
+                Jawab seluruh <strong class="text-white">35 soal</strong> pertumbuhan, perkembangan, pembelahan sel, dan reproduksi makhluk hidup. Setiap memulai kuis baru, <strong class="text-emerald-300">urutan soal</strong> dan <strong class="text-emerald-300">urutan pilihan jawaban</strong> akan diacak ulang secara otomatis.
+              </p>
+            </div>
+
+            <!-- Player Name Input -->
+            <div class="space-y-2">
+              <label for="player-name-input" class="block text-sm font-bold text-slate-200">
+                Nama Pemain Kuis <span class="text-rose-400">*</span>
+              </label>
+              <input
+                id="player-name-input"
+                type="text"
+                maxlength="40"
+                placeholder="Masukkan nama kamu (contoh: Raka / Penantang Sains)"
+                class="w-full rounded-xl bg-slate-950 border-2 border-slate-700 focus:border-emerald-400 focus:outline-none px-4 py-3 text-white placeholder-slate-500 text-base transition"
+              />
+              <p id="name-validation-msg" class="text-xs text-amber-300 hidden">
+                Nama belum diisi — jika langsung mulai, nama default <span class="font-semibold">"Penantang Biologi"</span> akan digunakan.
+              </p>
+            </div>
+
+            <!-- Duration Selection -->
+            <div class="space-y-2.5">
+              <label class="block text-sm font-bold text-slate-200">
+                Pilih Durasi Waktu per Soal
+              </label>
+              <div class="grid grid-cols-3 gap-3" role="radiogroup" aria-label="Durasi waktu per soal">
+                <button
+                  type="button"
+                  data-duration="15"
+                  class="duration-btn rounded-xl border-2 border-slate-700 bg-slate-950 hover:border-emerald-400/70 p-3.5 text-center transition cursor-pointer focus:outline-none"
+                >
+                  <div class="text-lg sm:text-xl font-black text-white">15 Detik</div>
+                  <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Mode Kilat</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-duration="30"
+                  class="duration-btn rounded-xl border-2 border-emerald-400 bg-emerald-500/15 p-3.5 text-center transition cursor-pointer focus:outline-none ring-2 ring-emerald-400/30"
+                >
+                  <div class="text-lg sm:text-xl font-black text-emerald-300">30 Detik</div>
+                  <div class="text-[11px] sm:text-xs text-emerald-200/80 mt-0.5">Standar Duel</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-duration="60"
+                  class="duration-btn rounded-xl border-2 border-slate-700 bg-slate-950 hover:border-emerald-400/70 p-3.5 text-center transition cursor-pointer focus:outline-none"
+                >
+                  <div class="text-lg sm:text-xl font-black text-white">1 Menit</div>
+                  <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Analisis Santai</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Start CTA -->
+            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button
+                id="start-quiz-btn"
+                type="button"
+                class="flex-1 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-extrabold text-base sm:text-lg py-3.5 px-6 shadow-lg shadow-emerald-500/20 transition transform active:scale-[0.99] cursor-pointer"
+              >
+                Mulai Kuis &amp; Lawan Dr. DOOM
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Dr. DOOM Briefing Card -->
+          <div class="lg:col-span-5 bg-slate-950/90 border border-rose-500/30 rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="flex items-center gap-4 border-b border-slate-800 pb-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-600 via-red-700 to-slate-900 border border-rose-400/40 flex items-center justify-center text-white font-black text-xl shadow-inner shrink-0">
+                DOOM
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-rose-400">Boss Rival Utama</div>
+                <h3 class="text-xl font-extrabold text-white">Dr. DOOM</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Menguji ketepatan &amp; kecepatan konsep biologimu</p>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-sm text-slate-300">
+              <div class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+                <p><strong class="text-white">Skor Akurat:</strong> <code class="text-emerald-300 bg-slate-900 px-1.5 py-0.5 rounded">(Benar / 35) × 100</code>. Setiap jawaban benar melemahkan perisai Dr. DOOM!</p>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+                <p><strong class="text-white">Umpan Balik Instan:</strong> Pilihan benar menyala <span class="text-emerald-400 font-semibold">hijau</span>, pilihan salah menyala <span class="text-rose-400 font-semibold">merah</span> (dan kunci jawaban tetap ditunjukkan).</p>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-amber-400 font-bold mt-0.5">!</span>
+                <p><strong class="text-white">Waktu Habis:</strong> Jika hitungan mundur mencapai 0 detik, jawaban benar langsung ditampilkan sebelum lanjut ke soal berikutnya.</p>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-sky-400 font-bold mt-0.5">★</span>
+                <p><strong class="text-white">Review Lengkap:</strong> Di akhir kuis, periksa seluruh 35 soal, jawaban pilihanmu, dan kunci jawaban yang benar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: ACTIVE QUIZ ==================== -->
+      <section id="quiz-screen" class="hidden space-y-5">
+        <!-- Top Bar: Timer + Progress + Battle HUD -->
+        <div class="bg-slate-900/95 border border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+          <!-- Countdown Banner at Top of Question -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+            <div class="flex items-center gap-3">
+              <div id="timer-badge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black text-lg sm:text-xl tabular-nums">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+                </svg>
+                <span id="timer-text">30s</span>
+              </div>
+              <div>
+                <div id="timer-status-label" class="text-xs sm:text-sm font-bold text-slate-200">
+                  Waktu Hitungan Mundur Soal
+                </div>
+                <div id="question-counter" class="text-xs text-slate-400 font-medium">
+                  Soal 1 dari 35
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-4 text-xs sm:text-sm">
+              <div class="text-slate-300">
+                Pemain: <strong id="hud-player-name" class="text-emerald-300">-</strong>
+              </div>
+              <div class="text-slate-300">
+                Benar: <strong id="hud-correct-count" class="text-emerald-400">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timer Progress Bar -->
+          <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+            <div id="timer-progress-bar" class="h-full bg-emerald-400 transition-all duration-200 ease-linear w-full"></div>
+          </div>
+
+          <!-- VS Dr. DOOM Mini Battle Bar -->
+          <div id="battle-card" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="bg-slate-950/90 border border-emerald-500/30 rounded-xl p-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider font-bold text-emerald-400">Kekuatan Serangan Kamu</div>
+                <div id="hud-player-score" class="text-lg font-black text-white tabular-nums">0 Poin</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[11px] text-slate-400">Akurasi Saat Ini</div>
+                <div id="hud-accuracy" class="text-sm font-bold text-emerald-300 tabular-nums">0%</div>
+              </div>
+            </div>
+
+            <div class="bg-slate-950/90 border border-rose-500/30 rounded-xl p-3 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider font-bold text-rose-400">Pertahanan Dr. DOOM</div>
+                <div id="hud-doom-hp" class="text-lg font-black text-rose-300 tabular-nums">100 HP</div>
+              </div>
+              <div class="w-28 sm:w-32 h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="doom-hp-bar" class="h-full bg-rose-500 transition-all duration-300 w-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question & Options Card -->
+        <div class="bg-slate-900/95 border border-slate-700/80 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="question-bank-id" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
+                Bank Soal #1
+              </span>
+              <span class="text-xs text-slate-400">Pilih satu jawaban terbaik</span>
+            </div>
+            <h2 id="question-text" class="text-lg sm:text-2xl font-bold text-white leading-snug pt-1">
+              Memuat soal...
+            </h2>
+          </div>
+
+          <!-- Answer Options Container (Explicit high-contrast styling: dark slate bg with crisp light text) -->
+          <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Populated dynamically via JavaScript -->
+          </div>
+
+          <!-- Feedback Banner (Shown when answered or timed out) -->
+          <div id="feedback-box" class="hidden rounded-xl border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="space-y-1">
+              <div id="feedback-title" class="text-base sm:text-lg font-extrabold"></div>
+              <p id="feedback-detail" class="text-sm leading-relaxed"></p>
+            </div>
+            <button
+              id="next-question-btn"
+              type="button"
+              class="shrink-0 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-5 py-3 text-sm sm:text-base shadow-md transition cursor-pointer"
+            >
+              Soal Berikutnya →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: RESULTS & REVIEW ==================== -->
+      <section id="result-screen" class="hidden space-y-6">
+        <!-- Final Duel & Score Summary -->
+        <div class="bg-slate-900/95 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 border-b border-slate-800 pb-6">
+            <div class="space-y-2">
+              <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                Hasil Akhir Pertarungan
+              </span>
+              <h2 id="result-quiz-title" class="text-2xl sm:text-3xl font-black text-white">
+                Kuis Biologi: Pertumbuhan &amp; Reproduksi (VS Dr. DOOM)
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base">
+                Pemain: <strong id="result-player-name" class="text-emerald-300">-</strong>
+              </p>
+              <p id="duel-narrative" class="text-sm sm:text-base font-medium text-slate-200 bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 mt-2">
+                -
+              </p>
+            </div>
+
+            <!-- Score Box -->
+            <div class="bg-slate-950 border-2 border-emerald-500/40 rounded-2xl p-5 text-center min-w-[210px] shrink-0">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Skor Akhir Kamu</div>
+              <div id="final-score-value" class="text-4xl sm:text-5xl font-black text-emerald-400 mt-1 tabular-nums">0</div>
+              <div id="final-score-formula" class="text-xs text-slate-400 mt-1.5 tabular-nums">0 / 35 × 100</div>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs text-slate-400">Jawaban Benar</div>
+              <div id="stat-correct" class="text-2xl font-black text-emerald-400 mt-1 tabular-nums">0</div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs text-slate-400">Jawaban Salah</div>
+              <div id="stat-wrong" class="text-2xl font-black text-rose-400 mt-1 tabular-nums">0</div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs text-slate-400">Waktu Habis</div>
+              <div id="stat-timeout" class="text-2xl font-black text-amber-300 mt-1 tabular-nums">0</div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+              <div class="text-xs text-slate-400">Status Dr. DOOM</div>
+              <div id="stat-doom-status" class="text-lg sm:text-xl font-black text-white mt-1.5">-</div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <button
+              id="play-again-btn"
+              type="button"
+              class="rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-extrabold px-6 py-3.5 text-sm sm:text-base shadow-lg transition cursor-pointer"
+            >
+              Main Lagi (Acak Ulang Semua Soal)
+            </button>
+            <button
+              id="back-to-setup-btn"
+              type="button"
+              class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold px-6 py-3.5 text-sm sm:text-base transition cursor-pointer"
+            >
+              Ubah Nama / Durasi Waktu
+            </button>
+          </div>
+        </div>
+
+        <!-- Complete Question-by-Question Review -->
+        <div class="bg-slate-900/95 border border-slate-700/80 rounded-2xl p-5 sm:p-8 shadow-2xl space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-800 pb-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">Review Lengkap Semua Soal (35 Soal)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                Menampilkan pertanyaan, jawaban pilihan pemain, dan kunci jawaban yang benar.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Benar</span>
+              <span class="px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Salah</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Waktu Habis</span>
+            </div>
+          </div>
+
+          <div id="review-list" class="space-y-4">
+            <!-- Populated dynamically via JavaScript -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-5xl mx-auto mt-8 text-center text-xs text-slate-400">
+      Kuis Biologi: Pertumbuhan &amp; Reproduksi (VS Dr. DOOM) • Sumber: X IX STL BIO S GANJIL 2025-2026
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * Complete bank of all 35 questions from "X IX STL BIO S GANJIL 2025-2026.docx".
+     * Each entry contains:
+     * - id: original question number (1..35)
+     * - question: exact question text
+     * - options: array of 4 answer strings
+     * - answer: exact correct answer string
+     */
+    const QUIZ_TITLE = "Kuis Biologi: Pertumbuhan & Reproduksi (VS Dr. DOOM)";
+
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        question: "Di dalam kepala sari, sel induk mikrospora diploid menghasilkan sel mikrospora haploid, pembelahan ini terjadi secara...",
+        options: ["Mitosis", "Amitosis", "Meiosis", "Langsung"],
+        answer: "Meiosis"
+      },
+      {
+        id: 2,
+        question: "Bila dalam satu bunga terdapat dua alat kelamin sekaligus. Pernyataan yang tidak tepat untuk tumbuhan tersebut adalah...",
+        options: ["Hermaprodit", "Berumah satu", "Bunga sempurna", "Berumah dua"],
+        answer: "Berumah dua"
+      },
+      {
+        id: 3,
+        question: "Pada tumbuhan berkeping satu, yang berfungsi menyerap zat-zat makanan dari endosperma selama perkecambahan adalah...",
+        options: ["Koleoriza", "Koleoptil", "Skutelum", "Pericarp"],
+        answer: "Skutelum"
+      },
+      {
+        id: 4,
+        question: "Adanya sorus pada tumbuhan paku merupakan tahap...",
+        options: ["Sporofit", "Gametofit", "Anteridium", "Arkegonium"],
+        answer: "Sporofit"
+      },
+      {
+        id: 5,
+        question: "Hormon tumbuhan yang berperan dalam proses kematangan buah dan pengguguran bunga adalah...",
+        options: ["Giberelin", "Auksin", "Etilena", "Asam absisat"],
+        answer: "Etilena"
+      },
+      {
+        id: 6,
+        question: "Yang bukan merupakan cara perkembangbiakan vegetatif pada hewan adalah...",
+        options: ["Pertunasan", "Fragmentasi", "Stolon", "Partenogenesis"],
+        answer: "Stolon"
+      },
+      {
+        id: 7,
+        question: "Hewan berikut memiliki perkembangbiakan tak kawin dengan cara membelah diri, kecuali...",
+        options: ["Paramecium", "Planaria", "Bakteri", "Amoeba"],
+        answer: "Planaria"
+      },
+      {
+        id: 8,
+        question: "Hewan berikut yang mengalami pembuahan eksternal adalah...",
+        options: ["Cacing tanah dan merpati", "Katak hijau dan ular", "Ikan mas dan ikan lele", "Ikan pari dan kadal"],
+        answer: "Ikan mas dan ikan lele"
+      },
+      {
+        id: 9,
+        question: "Berikut adalah alat kelamin pada reptilia jantan, kecuali...",
+        options: ["Vas deferens", "Hemipenis", "Penis", "Kloaka"],
+        answer: "Kloaka"
+      },
+      {
+        id: 10,
+        question: "Alat reproduksi hewan Aves betina yang benar adalah...",
+        options: [
+          "Sepasang ovarium-oviduk-kloaka",
+          "Sebuah ovarium-oviduk-kloaka",
+          "Sebuah ovarium-oviduk-urogenitalia",
+          "Sepasang ovarium-oviduk-urogenitalia"
+        ],
+        answer: "Sebuah ovarium-oviduk-kloaka"
+      },
+      {
+        id: 11,
+        question: "Spora lumut jatuh di tempat lembab akan tumbuh menjadi...",
+        options: ["Protalium", "Sporogonium", "Protonema", "Zigot"],
+        answer: "Protonema"
+      },
+      {
+        id: 12,
+        question: "Pada meiosis pertama, sel spermatosit primer membelah menghasilkan...",
+        options: ["Spermatid", "Spermatosit sekunder", "Spermatogonium", "Sperma"],
+        answer: "Spermatosit sekunder"
+      },
+      {
+        id: 13,
+        question: "Contoh hewan yang fertilisasi secara internal adalah...",
+        options: ["Tikus dan kadal", "Ayam dan ikan", "Katak dan ikan", "Salamander dan rusa"],
+        answer: "Tikus dan kadal"
+      },
+      {
+        id: 14,
+        question: "Tipe perkecambahan yang merupakan dampak dari pertumbuhan hipokotil adalah...",
+        options: ["Kotiledon", "Epigeal", "Epikotil", "Hipogeal"],
+        answer: "Epigeal"
+      },
+      {
+        id: 15,
+        question: "Endosperma triploid adalah hasil peleburan...",
+        options: [
+          "Inti generatif II dengan inti polar",
+          "Inti generatif II dengan inti sinergid",
+          "Inti generatif I dengan sel telur",
+          "inti generatif I dengan antipoda"
+        ],
+        answer: "Inti generatif II dengan inti polar"
+      },
+      {
+        id: 16,
+        question: "Penghasil alat kelamin pada tumbuhan paku adalah...",
+        options: ["Pohon paku", "Anteridium", "Protalium", "Protonema"],
+        answer: "Protalium"
+      },
+      {
+        id: 17,
+        question: "Bagian bunga yang berfungsi melindungi seluruh bagian-bagian bunga sewaktu masih kuncup adalah...",
+        options: ["Corolla", "Calyx", "Stamen", "Reseptakel"],
+        answer: "Calyx"
+      },
+      {
+        id: 18,
+        question: "Tumbuhan yang tumbuh di tempat gelap akan mengalami etiolasi. Hal ini disebabkan karena meningkatnya aktivitas ______ dalam keadaan tanpa cahaya.",
+        options: ["Etilen", "Sitokinin", "Auksin", "Giberelin"],
+        answer: "Auksin"
+      },
+      {
+        id: 19,
+        question: "Faktor internal yang mempengaruhi pertumbuhan dan perkembangan tumbuhan adalah...",
+        options: ["Hormon dan gen", "Gen dan asam absisi", "Cahaya dan Air", "Suhu dan kelembapan"],
+        answer: "Hormon dan gen"
+      },
+      {
+        id: 20,
+        question: "Pada proses oogenesis, menghasilkan empat sel baru, yang terdiri dari...",
+        options: [
+          "Dua badan polar sekunder dan dua ovum",
+          "Tiga badan polar sekunder dan satu ovum",
+          "Tiga badan polar primer dan satu ovum",
+          "satu badan polar sekunder dan tiga ovum"
+        ],
+        answer: "Tiga badan polar sekunder dan satu ovum"
+      },
+      {
+        id: 21,
+        question: "Pertumbuhan dan perkembangan pada organisme tertentu menyebabkan terjadinya perubahan bentuk tubuh dari embrio sampai dewasa, siklus ini disebut...",
+        options: ["Metamorfosis", "Metagenesis", "Irreversible", "Fertilisasi"],
+        answer: "Metamorfosis"
+      },
+      {
+        id: 22,
+        question: "Kecoak dan lebah mampu berkembang biak secara vegetatif dengan cara...",
+        options: ["Membelah diri", "Tunas", "Fragmentasi", "Partenogenesis"],
+        answer: "Partenogenesis"
+      },
+      {
+        id: 23,
+        question: "Proses pembentukan gamet betina pada tumbuhan biji, di dalam bakal biji dihasilkan ______ inti haploid.",
+        options: ["8", "6", "4", "3"],
+        answer: "8"
+      },
+      {
+        id: 24,
+        question: "Buluh serbuk sari atau tabung serbuk sari dibentuk oleh...",
+        options: ["Inti generatif 1", "Inti kandung lembaga sekunder", "Inti vegetatif", "Inti generatif 2"],
+        answer: "Inti vegetatif"
+      },
+      {
+        id: 25,
+        question: "Bunga berwarna menarik, aroma khas, banyak kelenjar madu, ukuran bunga besar, mekar di malam hari. Berdasarkan ciri-ciri bunga tersebut, penyerbukannya adalah...",
+        options: ["Malakogami", "Anemogami", "Hidrogami", "Kiropterogami"],
+        answer: "Kiropterogami"
+      },
+      {
+        id: 26,
+        question: "Sel spermatosit sekunder membelah secara meiosis menghasilkan...",
+        options: ["Spermatosit primer", "Spermatogonium", "Spermatid", "Sperma"],
+        answer: "Spermatid"
+      },
+      {
+        id: 27,
+        question: "Pertumbuhan dan perkembangan organisme memiliki bentuk tubuh berbeda pada setiap fase, merupakan...",
+        options: ["Metamorfosis tidak sempurna", "Metamorfosis sempurna", "Pertumbuhan irreversible", "Metagenesis"],
+        answer: "Metamorfosis sempurna"
+      },
+      {
+        id: 28,
+        question: "Hewan berikut yang reproduksinya terjadi dengan membentuk tunas adalah...",
+        options: ["Hydra", "Planaria", "Pisang", "Cacing tanah"],
+        answer: "Hydra"
+      },
+      {
+        id: 29,
+        question: "Fase hidup ubur-ubur yang memiliki sifat dapat bergerak bebas adalah...",
+        options: ["Polip", "Medusa", "Vegetatif", "Generatif"],
+        answer: "Medusa"
+      },
+      {
+        id: 30,
+        question: "Sel baru hasil pembelahan sel secara mitosis memiliki jumlah kromosom...",
+        options: [
+          "Setengah dari jumlah kromosom sel induk",
+          "Sama dengan jumlah kromosom sel induk",
+          "Bertambah sebesar kromosom sel induk",
+          "tidak memiliki kromosom"
+        ],
+        answer: "Sama dengan jumlah kromosom sel induk"
+      },
+      {
+        id: 31,
+        question: "Kromatid menuju ke tengah(ekuator). Pembelahan sel tersebut merupakan fase...",
+        options: ["Profase", "Metafase", "Telofase", "Anafase"],
+        answer: "Metafase"
+      },
+      {
+        id: 32,
+        question: "Pernyataan yang tepat terhadap JAGUNG adalah...",
+        options: ["Bunga sempurna", "Bunga lengkap", "Berumah dua", "Berumah satu"],
+        answer: "Berumah satu"
+      },
+      {
+        id: 33,
+        question: "Pemutusan tubuh makhluk hidup menjadi beberapa bagian dan masing-masing bagian tersebut membentuk individu baru. Reproduksi ini disebut...",
+        options: ["Fragmentasi", "Membelah diri", "Tunas", "Spora"],
+        answer: "Fragmentasi"
+      },
+      {
+        id: 34,
+        question: "Hewan muda yang memiliki bentuk sama dengan serangga dewasa tetapi ukuran tubuh lebih kecil. Fase struktur seperti ini disebut...",
+        options: ["Nimfa", "Imago", "Larva", "Pupa"],
+        answer: "Nimfa"
+      },
+      {
+        id: 35,
+        question: "Pembelahan sel secara meiosis berfungsi untuk...",
+        options: ["Pertumbuhan", "Mengganti sel-sel yang rusak", "Pembentukan sel kelamin", "Reproduksi"],
+        answer: "Pembentukan sel kelamin"
+      }
+    ];
+
+    // Application State
+    const state = {
+      playerName: "",
+      durationPerQuestion: 30, // 15, 30, or 60 seconds
+      shuffledQuestions: [],
+      currentIndex: 0,
+      timeLeft: 30,
+      timerInterval: null,
+      isQuestionLocked: false,
+      correctCount: 0,
+      wrongCount: 0,
+      timeoutCount: 0,
+      reviews: [] // Stores per-question review items
+    };
+
+    // DOM Elements
+    const setupScreen = document.getElementById("setup-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const playerNameInput = document.getElementById("player-name-input");
+    const nameValidationMsg = document.getElementById("name-validation-msg");
+    const durationButtons = document.querySelectorAll(".duration-btn");
+    const startQuizBtn = document.getElementById("start-quiz-btn");
+
+    const timerBadge = document.getElementById("timer-badge");
+    const timerText = document.getElementById("timer-text");
+    const timerStatusLabel = document.getElementById("timer-status-label");
+    const timerProgressBar = document.getElementById("timer-progress-bar");
+    const questionCounter = document.getElementById("question-counter");
+    const questionBankId = document.getElementById("question-bank-id");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+
+    const hudPlayerName = document.getElementById("hud-player-name");
+    const hudCorrectCount = document.getElementById("hud-correct-count");
+    const hudPlayerScore = document.getElementById("hud-player-score");
+    const hudAccuracy = document.getElementById("hud-accuracy");
+    const hudDoomHp = document.getElementById("hud-doom-hp");
+    const doomHpBar = document.getElementById("doom-hp-bar");
+    const battleCard = document.getElementById("battle-card");
+
+    const feedbackBox = document.getElementById("feedback-box");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackDetail = document.getElementById("feedback-detail");
+    const nextQuestionBtn = document.getElementById("next-question-btn");
+
+    const resultQuizTitle = document.getElementById("result-quiz-title");
+    const resultPlayerName = document.getElementById("result-player-name");
+    const duelNarrative = document.getElementById("duel-narrative");
+    const finalScoreValue = document.getElementById("final-score-value");
+    const finalScoreFormula = document.getElementById("final-score-formula");
+    const statCorrect = document.getElementById("stat-correct");
+    const statWrong = document.getElementById("stat-wrong");
+    const statTimeout = document.getElementById("stat-timeout");
+    const statDoomStatus = document.getElementById("stat-doom-status");
+    const reviewList = document.getElementById("review-list");
+
+    const playAgainBtn = document.getElementById("play-again-btn");
+    const backToSetupBtn = document.getElementById("back-to-setup-btn");
+
+    /**
+     * Fisher-Yates shuffle algorithm to randomize arrays cleanly without bias.
+     */
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Formats score neatly: integer if whole number, up to 2 decimal places otherwise.
+     */
+    function formatScore(score) {
+      return Number.isInteger(score) ? String(score) : score.toFixed(2).replace(/\.?0+$/, "");
+    }
+
+    /**
+     * Computes current score using required formula: (jumlah_benar / total_soal) * 100.
+     */
+    function calculateScore(correct, total) {
+      if (!total) return 0;
+      return (correct / total) * 100;
+    }
+
+    /**
+     * Clears any running countdown interval safely.
+     */
+    function clearQuizTimer() {
+      if (state.timerInterval !== null) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    /**
+     * Updates duration button styles on setup screen.
+     */
+    function selectDuration(seconds) {
+      state.durationPerQuestion = seconds;
+      durationButtons.forEach((btn) => {
+        const val = Number(btn.dataset.duration);
+        const isSelected = val === seconds;
+        btn.className = isSelected
+          ? "duration-btn rounded-xl border-2 border-emerald-400 bg-emerald-500/15 p-3.5 text-center transition cursor-pointer focus:outline-none ring-2 ring-emerald-400/30"
+          : "duration-btn rounded-xl border-2 border-slate-700 bg-slate-950 hover:border-emerald-400/70 p-3.5 text-center transition cursor-pointer focus:outline-none";
+
+        const titleEl = btn.querySelector("div:first-child");
+        const subEl = btn.querySelector("div:last-child");
+        if (titleEl) {
+          titleEl.className = isSelected
+            ? "text-lg sm:text-xl font-black text-emerald-300"
+            : "text-lg sm:text-xl font-black text-white";
+        }
+        if (subEl) {
+          subEl.className = isSelected
+            ? "text-[11px] sm:text-xs text-emerald-200/80 mt-0.5"
+            : "text-[11px] sm:text-xs text-slate-400 mt-0.5";
+        }
+      });
+    }
+
+    /**
+     * Prepares and starts a new quiz session with freshly shuffled questions and options.
+     */
+    function startNewQuiz() {
+      clearQuizTimer();
+
+      const rawName = playerNameInput.value.trim();
+      state.playerName = rawName.length > 0 ? rawName : "Penantang Biologi";
+
+      // Shuffle both question order and each question's answer choices
+      state.shuffledQuestions = shuffleArray(QUESTION_BANK).map((item) => ({
+        ...item,
+        shuffledOptions: shuffleArray(item.options)
+      }));
+
+      state.currentIndex = 0;
+      state.correctCount = 0;
+      state.wrongCount = 0;
+      state.timeoutCount = 0;
+      state.reviews = [];
+
+      setupScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      updateBattleHud();
+      renderCurrentQuestion();
+    }
+
+    /**
+     * Updates the battle HUD showing score, accuracy, and Dr. DOOM's remaining defense/HP.
+     */
+    function updateBattleHud() {
+      const total = state.shuffledQuestions.length || QUESTION_BANK.length;
+      const answeredCount = state.correctCount + state.wrongCount + state.timeoutCount;
+      const currentScore = calculateScore(state.correctCount, total);
+      const accuracy = answeredCount > 0 ? Math.round((state.correctCount / answeredCount) * 100) : 0;
+      const doomRemainingHp = Math.max(0, Math.round(100 - currentScore));
+
+      hudPlayerName.textContent = state.playerName;
+      hudCorrectCount.textContent = `${state.correctCount} / ${total}`;
+      hudPlayerScore.textContent = `${formatScore(currentScore)} Poin`;
+      hudAccuracy.textContent = `${accuracy}%`;
+      hudDoomHp.textContent = `${doomRemainingHp} HP`;
+      doomHpBar.style.width = `${doomRemainingHp}%`;
+    }
+
+    /**
+     * Renders the active question, shuffled options, and starts the countdown timer.
+     */
+    function renderCurrentQuestion() {
+      clearQuizTimer();
+      state.isQuestionLocked = false;
+
+      const currentQ = state.shuffledQuestions[state.currentIndex];
+      const totalQ = state.shuffledQuestions.length;
+
+      questionCounter.textContent = `Soal ${state.currentIndex + 1} dari ${totalQ}`;
+      questionBankId.textContent = `Arsip Soal #${currentQ.id}`;
+      questionText.textContent = currentQ.question;
+
+      // Hide feedback box initially
+      feedbackBox.classList.add("hidden");
+      feedbackBox.className = "hidden rounded-xl border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4";
+
+      // Update next button text on last question
+      nextQuestionBtn.textContent =
+        state.currentIndex === totalQ - 1 ? "Lihat Hasil & Review →" : "Soal Berikutnya →";
+
+      // Render option buttons with guaranteed high contrast (dark slate background + bright text)
+      optionsContainer.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+
+      currentQ.shuffledOptions.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.optionValue = optText;
+        btn.className =
+          "option-btn w-full text-left rounded-xl border-2 border-slate-700 bg-slate-950 hover:bg-slate-800/90 hover:border-emerald-400/80 p-4 transition flex items-start gap-3.5 cursor-pointer focus:outline-none";
+
+        const badge = document.createElement("span");
+        badge.className =
+          "option-badge w-8 h-8 rounded-lg bg-slate-800 border border-slate-600 text-slate-200 font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5";
+        badge.textContent = labels[idx] || String(idx + 1);
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "option-label text-slate-100 font-semibold text-sm sm:text-base leading-snug";
+        textSpan.textContent = optText;
+
+        btn.appendChild(badge);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener("click", () => handleSelectOption(optText));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Start countdown timer
+      state.timeLeft = state.durationPerQuestion;
+      updateTimerVisuals();
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft -= 1;
+        updateTimerVisuals();
+
+        if (state.timeLeft <= 0) {
+          clearQuizTimer();
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    /**
+     * Updates timer badge text, urgency animation, and progress bar width.
+     */
+    function updateTimerVisuals() {
+      const safeTime = Math.max(0, state.timeLeft);
+      timerText.textContent = `${safeTime}s`;
+
+      const pct = Math.max(0, (safeTime / state.durationPerQuestion) * 100);
+      timerProgressBar.style.width = `${pct}%`;
+
+      const urgentThreshold = Math.max(4, Math.ceil(state.durationPerQuestion * 0.25));
+
+      if (safeTime === 0) {
+        timerBadge.className =
+          "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-600/25 border border-rose-500 text-rose-200 font-black text-lg sm:text-xl tabular-nums";
+        timerStatusLabel.textContent = "Waktu Habis!";
+        timerStatusLabel.className = "text-xs sm:text-sm font-bold text-rose-400";
+        timerProgressBar.className = "h-full bg-rose-500 transition-all duration-200 ease-linear";
+      } else if (safeTime <= urgentThreshold) {
+        timerBadge.className =
+          "timer-urgent inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/25 border border-amber-400 text-amber-200 font-black text-lg sm:text-xl tabular-nums";
+        timerStatusLabel.textContent = "Waktu hampir habis! Segera jawab!";
+        timerStatusLabel.className = "text-xs sm:text-sm font-bold text-amber-300";
+        timerProgressBar.className = "h-full bg-amber-400 transition-all duration-200 ease-linear";
+      } else {
+        timerBadge.className =
+          "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black text-lg sm:text-xl tabular-nums";
+        timerStatusLabel.textContent = "Waktu Hitungan Mundur Soal";
+        timerStatusLabel.className = "text-xs sm:text-sm font-bold text-slate-200";
+        timerProgressBar.className = "h-full bg-emerald-400 transition-all duration-200 ease-linear";
+      }
+    }
+
+    /**
+     * Applies clear, high-contrast colors to option buttons after an answer or timeout.
+     * - Correct answer: emerald green background with crisp light text
+     * - Wrong chosen answer: rose red background with crisp light text
+     * - Unselected other options: dimmed dark slate so feedback stands out clearly
+     */
+    function styleOptionButtons(selectedOption, isCorrect, isTimeout) {
+      const currentQ = state.shuffledQuestions[state.currentIndex];
+      const allOptionBtns = optionsContainer.querySelectorAll(".option-btn");
+
+      allOptionBtns.forEach((btn) => {
+        btn.disabled = true;
+        btn.classList.remove("cursor-pointer", "hover:bg-slate-800/90", "hover:border-emerald-400/80");
+
+        const optVal = btn.dataset.optionValue;
+        const badge = btn.querySelector(".option-badge");
+        const label = btn.querySelector(".option-label");
+
+        if (optVal === currentQ.answer) {
+          // Green highlight for the true answer
+          btn.className =
+            "option-btn w-full text-left rounded-xl border-2 border-emerald-400 bg-emerald-900/80 p-4 transition flex items-start gap-3.5 shadow-md";
+          if (badge) {
+            badge.className =
+              "option-badge w-8 h-8 rounded-lg bg-emerald-400 text-slate-950 font-black text-sm flex items-center justify-center shrink-0 mt-0.5";
+            badge.textContent = "✓";
+          }
+          if (label) {
+            label.className = "option-label text-emerald-50 font-bold text-sm sm:text-base leading-snug";
+          }
+        } else if (!isTimeout && !isCorrect && optVal === selectedOption) {
+          // Red highlight for the wrong option chosen by the player
+          btn.className =
+            "option-btn w-full text-left rounded-xl border-2 border-rose-400 bg-rose-900/80 p-4 transition flex items-start gap-3.5 shadow-md";
+          if (badge) {
+            badge.className =
+              "option-badge w-8 h-8 rounded-lg bg-rose-400 text-slate-950 font-black text-sm flex items-center justify-center shrink-0 mt-0.5";
+            badge.textContent = "✕";
+          }
+          if (label) {
+            label.className = "option-label text-rose-50 font-bold text-sm sm:text-base leading-snug";
+          }
+        } else {
+          // Neutral muted slate for non-selected distractors
+          btn.className =
+            "option-btn w-full text-left rounded-xl border border-slate-800 bg-slate-950/60 opacity-65 p-4 transition flex items-start gap-3.5";
+          if (label) {
+            label.className = "option-label text-slate-300 font-medium text-sm sm:text-base leading-snug";
+          }
+        }
+      });
+    }
+
+    /**
+     * Handles player clicking an answer option.
+     */
+    function handleSelectOption(chosenOption) {
+      if (state.isQuestionLocked) return;
+      state.isQuestionLocked = true;
+      clearQuizTimer();
+
+      const currentQ = state.shuffledQuestions[state.currentIndex];
+      const isCorrect = chosenOption === currentQ.answer;
+
+      if (isCorrect) {
+        state.correctCount += 1;
+        state.reviews.push({
+          numberInQuiz: state.currentIndex + 1,
+          bankId: currentQ.id,
+          question: currentQ.question,
+          selectedAnswer: chosenOption,
+          correctAnswer: currentQ.answer,
+          status: "correct"
+        });
+
+        styleOptionButtons(chosenOption, true, false);
+        showFeedbackBanner(
+          "correct",
+          `Serangan Berhasil! Jawaban Tepat (${state.playerName})`,
+          `Kamu menyerang Dr. DOOM dengan konsep biologi yang akurat: "${currentQ.answer}".`
+        );
+      } else {
+        state.wrongCount += 1;
+        state.reviews.push({
+          numberInQuiz: state.currentIndex + 1,
+          bankId: currentQ.id,
+          question: currentQ.question,
+          selectedAnswer: chosenOption,
+          correctAnswer: currentQ.answer,
+          status: "wrong"
+        });
+
+        styleOptionButtons(chosenOption, false, false);
+        triggerDoomHitEffect();
+        showFeedbackBanner(
+          "wrong",
+          "Jawaban Kurang Tepat!",
+          `Jawaban kamu "${chosenOption}". Jawaban yang benar adalah "${currentQ.answer}".`
+        );
+      }
+
+      updateBattleHud();
+    }
+
+    /**
+     * Handles countdown reaching zero before a selection is made.
+     */
+    function handleTimeOut() {
+      if (state.isQuestionLocked) return;
+      state.isQuestionLocked = true;
+
+      const currentQ = state.shuffledQuestions[state.currentIndex];
+      state.timeoutCount += 1;
+
+      state.reviews.push({
+        numberInQuiz: state.currentIndex + 1,
+        bankId: currentQ.id,
+        question: currentQ.question,
+        selectedAnswer: "Waktu Habis / Tidak Menjawab",
+        correctAnswer: currentQ.answer,
+        status: "timeout"
+      });
+
+      styleOptionButtons(null, false, true);
+      triggerDoomHitEffect();
+      showFeedbackBanner(
+        "timeout",
+        "Waktu Habis! Dr. DOOM Mengambil Inisiatif",
+        `Waktu berpikir telah habis. Jawaban yang benar adalah: "${currentQ.answer}".`
+      );
+
+      updateBattleHud();
+    }
+
+    /**
+     * Brief shake feedback on the battle bar when player misses or runs out of time.
+     */
+    function triggerDoomHitEffect() {
+      battleCard.classList.remove("shake-hit");
+      void battleCard.offsetWidth; // Force reflow
+      battleCard.classList.add("shake-hit");
+    }
+
+    /**
+     * Displays the feedback banner below options with clear contrast.
+     */
+    function showFeedbackBanner(type, title, detail) {
+      feedbackBox.classList.remove("hidden");
+
+      if (type === "correct") {
+        feedbackBox.className =
+          "rounded-xl border-2 border-emerald-400/70 bg-emerald-950/90 text-emerald-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4";
+        feedbackTitle.className = "text-base sm:text-lg font-extrabold text-emerald-300";
+        feedbackDetail.className = "text-sm text-emerald-100 leading-relaxed";
+      } else if (type === "wrong") {
+        feedbackBox.className =
+          "rounded-xl border-2 border-rose-400/70 bg-rose-950/90 text-rose-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4";
+        feedbackTitle.className = "text-base sm:text-lg font-extrabold text-rose-300";
+        feedbackDetail.className = "text-sm text-rose-100 leading-relaxed";
+      } else {
+        feedbackBox.className =
+          "rounded-xl border-2 border-amber-400/70 bg-amber-950/90 text-amber-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4";
+        feedbackTitle.className = "text-base sm:text-lg font-extrabold text-amber-300";
+        feedbackDetail.className = "text-sm text-amber-100 leading-relaxed";
+      }
+
+      feedbackTitle.textContent = title;
+      feedbackDetail.textContent = detail;
+    }
+
+    /**
+     * Advances to the next question or transitions to the final results & review screen.
+     */
+    function handleNextQuestion() {
+      if (state.currentIndex < state.shuffledQuestions.length - 1) {
+        state.currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        showResultsAndReview();
+      }
+    }
+
+    /**
+     * Builds the final duel outcome, score calculation, and full review of all 35 questions.
+     */
+    function showResultsAndReview() {
+      clearQuizTimer();
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+
+      const total = state.shuffledQuestions.length;
+      const finalScore = calculateScore(state.correctCount, total);
+      const formattedScore = formatScore(finalScore);
+
+      resultQuizTitle.textContent = QUIZ_TITLE;
+      resultPlayerName.textContent = state.playerName;
+      finalScoreValue.textContent = formattedScore;
+      finalScoreFormula.textContent = `(${state.correctCount} / ${total}) × 100 = ${formattedScore}`;
+
+      statCorrect.textContent = String(state.correctCount);
+      statWrong.textContent = String(state.wrongCount);
+      statTimeout.textContent = String(state.timeoutCount);
+
+      if (finalScore >= 70) {
+        statDoomStatus.textContent = "KALAH TELAK";
+        statDoomStatus.className = "text-lg sm:text-xl font-black text-emerald-400 mt-1.5";
+        duelNarrative.innerHTML =
+          `⚔️ <strong class="text-emerald-300">${escapeHtml(state.playerName)}</strong> berhasil menumbangkan <strong class="text-rose-400">Dr. DOOM</strong> dengan skor <strong class="text-white">${formattedScore}</strong>! Pertahanan biologi Dr. DOOM runtuh di hadapan analisis ilmiahmu.`;
+      } else if (finalScore === 50) {
+        statDoomStatus.textContent = "SERI / SEIMBANG";
+        statDoomStatus.className = "text-lg sm:text-xl font-black text-amber-300 mt-1.5";
+        duelNarrative.innerHTML =
+          `⚡ Pertarungan sengit! <strong class="text-amber-300">${escapeHtml(state.playerName)}</strong> dan <strong class="text-rose-400">Dr. DOOM</strong> berada di titik seimbang dengan skor <strong class="text-white">${formattedScore}</strong>. Sedikit lagi untuk mengalahkannya!`;
+      } else {
+        statDoomStatus.textContent = "MENANG SEMENTARA";
+        statDoomStatus.className = "text-lg sm:text-xl font-black text-rose-400 mt-1.5";
+        duelNarrative.innerHTML =
+          `🛡️ <strong class="text-rose-400">Dr. DOOM</strong> masih bertahan dengan skor <strong class="text-white">${formattedScore}</strong>. Pelajari review di bawah ini lalu tantang kembali Dr. DOOM!`;
+      }
+
+      // Render full review of every question
+      reviewList.innerHTML = "";
+      state.reviews.forEach((rev) => {
+        const card = document.createElement("div");
+
+        let borderClass = "border-slate-700/80 bg-slate-950/90";
+        let badgeHtml = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Benar</span>`;
+
+        if (rev.status === "wrong") {
+          borderClass = "border-rose-500/40 bg-slate-950/90";
+          badgeHtml = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">Salah</span>`;
+        } else if (rev.status === "timeout") {
+          borderClass = "border-amber-500/40 bg-slate-950/90";
+          badgeHtml = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">Waktu Habis</span>`;
+        }
+
+        const userAnswerColorClass =
+          rev.status === "correct"
+            ? "text-emerald-300 font-bold"
+            : rev.status === "wrong"
+            ? "text-rose-300 font-bold"
+            : "text-amber-300 font-semibold";
+
+        card.className = `rounded-xl border ${borderClass} p-4 sm:p-5 space-y-3`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">
+              Urutan Kuis #${rev.numberInQuiz} • Soal Asli #${rev.bankId}
+            </span>
+            ${badgeHtml}
+          </div>
+          <p class="text-sm sm:text-base font-bold text-white leading-snug">
+            ${escapeHtml(rev.question)}
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm">
+            <div class="rounded-lg bg-slate-900 border border-slate-800 p-3">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-0.5">Jawaban Dipilih Pemain</div>
+              <div class="${userAnswerColorClass}">${escapeHtml(rev.selectedAnswer)}</div>
+            </div>
+            <div class="rounded-lg bg-emerald-950/60 border border-emerald-500/30 p-3">
+              <div class="text-[11px] uppercase tracking-wider text-emerald-300/80 mb-0.5">Jawaban yang Benar</div>
+              <div class="text-emerald-300 font-bold">${escapeHtml(rev.correctAnswer)}</div>
+            </div>
+          </div>
+        `;
+
+        reviewList.appendChild(card);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Escapes HTML special characters for safe string interpolation.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /**
+     * Returns user to the setup screen while preserving chosen settings.
+     */
+    function returnToSetup() {
+      clearQuizTimer();
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      setupScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Event Listeners
+    durationButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectDuration(Number(btn.dataset.duration));
+      });
+    });
+
+    playerNameInput.addEventListener("input", () => {
+      if (playerNameInput.value.trim().length === 0) {
+        nameValidationMsg.classList.remove("hidden");
+      } else {
+        nameValidationMsg.classList.add("hidden");
+      }
+    });
+
+    playerNameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        startNewQuiz();
+      }
+    });
+
+    startQuizBtn.addEventListener("click", startNewQuiz);
+    nextQuestionBtn.addEventListener("click", handleNextQuestion);
+    playAgainBtn.addEventListener("click", startNewQuiz);
+    backToSetupBtn.addEventListener("click", returnToSetup);
+
+    // Initialize default state on load
+    selectDuration(30);
+    nameValidationMsg.classList.remove("hidden");
+  </script>
+</body>
+</html>
